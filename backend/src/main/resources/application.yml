@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: personalized-todo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/personalized_todo}
+    username: ${DB_USER:todo}
+    password: ${DB_PASSWORD:todo}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. If you ever hit a validation error after changing
+      # entities, fix the migration. As a quick escape hatch set JPA_DDL_AUTO=update.
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  # Defines what "today" means for dailies, habits, streaks and health logs.
+  timezone: ${APP_TIMEZONE:Asia/Manila}
+
+  jwt:
+    # HS256 signing key (at least 32 characters). CHANGE THIS in any real deployment:
+    # anyone who knows it can forge a login token.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    expiration-hours: ${JWT_EXPIRATION_HOURS:168}
+  registration:
+    # Set REGISTRATION_ENABLED=false once everyone who needs an account has one.
+    enabled: ${REGISTRATION_ENABLED:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true
+    tags-sorter: alpha
+    operations-sorter: alpha

@@ -1,0 +1,15 @@
+# build output
+backend/target/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+node_modules/
+
+# local config
+.env
+
+# IDEs / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
