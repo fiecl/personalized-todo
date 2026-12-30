@@ -53,6 +53,40 @@ A page of **cards**, each one a checklist you define yourself: packing for a tri
 * **Progress bar** per card; finishing every item turns the card green and fires confetti.
 * **Reusable lists:** **Uncheck all** resets a card for next time (packing lists, weekly groceries); **Clear done** removes the ticked items.
 
+## Goals
+
+A progress bar from a **start** to an **end** value, moved in **steps** you choose. Built for things like "chapter 17 of 40".
+
+* **Create a goal** with a title, an emoji, an optional unit (chapters, km, kg), a **start**, a **step** and an **end**. Example: a 40-chapter book is start 0, step 1, end 40, unit "chapters". Because the step is 1, you only ever move by whole chapters.
+* **The bar is a percentage of the way from start to end** (0 to 100%), with what is **remaining** and how many **steps** are left.
+* **+ step / − step buttons** move you one step at a time. **Set exactly…** jumps straight to a value ("I'm on chapter 17").
+* **Counting down works too:** start 80 kg, end 70 kg, step 0.5 fills the bar as the number drops.
+* **Pace estimate:** once you have made progress, the card shows when you would finish at your average pace since you created the goal.
+* **Reaching the end** fires confetti and moves the goal to **Reached**. Stepping back moves it out again.
+* Progress never goes outside the start..end range.
+
+## Supplies
+
+Track things you use up and buy again: soap, shampoo, rice, coffee, anything with a shelf life in your house.
+
+* **Three buttons per item:** **Bought one** (adds a spare to the cupboard), **Start using** (uses the oldest spare, or just starts a new one) and **Finished** (it is used up). Each asks for a date that defaults to today, so you can backfill.
+* **It learns how long things last.** The estimate is the average of your last five finished ones. Until you have finished one, it uses your own guess ("usually lasts 30 days"), if you gave one.
+* **Status and progress bar** for the one in use: "Day 12 · about 18 days left · runs out Jan 20". It turns amber when it is within your warning window (default 3 days) and red when it is past the estimate.
+* **Restock soon** list at the top shows items that are running low or used up **with no spare in stock**, most urgent first, with a **buy-by** date. Buying a spare removes the item from it.
+* **History** per item shows every unit with its dates and how many days it lasted. Fix a wrong date with ✏️ or remove an entry with ✕.
+
+## Calendar
+
+A calendar in the style of the popular apps.
+
+* **Month, Week and Day views.** Weeks start on Sunday. Use ‹ › and **Today** to move around; click a day number to open that day.
+* **Add an event** with **+ Event**, by clicking a day in the month view, or by clicking an empty spot in the week or day view (the start time snaps to the nearest half hour).
+* **Event details:** title, all-day or timed, start and end, location, notes and one of eight colours.
+* **Repeat:** daily, weekly, monthly or yearly, optionally until a date.
+* Overlapping events sit side by side; all-day events sit in a strip above the time grid; a red line marks the current time.
+* **Todo due dates** appear as read-only ☑ entries on their day so you see everything in one place. Finished todos are hidden.
+* **Editing a repeating event changes the whole series**, and deleting it deletes every occurrence.
+
 ## Dailies
 
 * Tasks you want done **every day**. They reset at midnight (in `APP_TIMEZONE`).
@@ -114,7 +148,7 @@ Roughly in the order I would build them.
 1. **Recurring todos** (every Monday, monthly on the 1st) so the todo list can hold chores without turning them into dailies.
 2. **Reminders and notifications**: browser push or email for due dates and for dailies you have not done by evening.
 3. **Weekly review screen**: what you finished, streaks kept or broken, steps and weight trend, and a "plan next week" prompt.
-4. **Calendar view** of todos by due date, with drag-to-reschedule.
+4. **Calendar upgrades**: drag events (and todos) to reschedule, edit a single occurrence of a repeating event, reminders, and todos and dailies in the calendar's own entry form.
 5. **Drag-and-drop ordering** for todos, dailies and subtasks.
 6. **Tags** (several per todo) alongside the single category, plus saved filters like "Work, due this week".
 7. **Focus timer (Pomodoro)** attached to a todo, with time spent per category.
@@ -140,3 +174,10 @@ Roughly in the order I would build them.
 18. **More achievements and seasonal challenges**, plus an XP history graph.
 19. **Keyboard shortcuts** (`n` new todo, `/` search, `g t` go to todos).
 20. **Automated tests**: backend integration tests with Testcontainers (including a "user A cannot see user B" test) and Angular component tests.
+
+**Goals, Supplies and Calendar follow-ups**
+
+21. **Dashboard widgets**: today's events, goals closest to done and the "Restock soon" list on the Today screen.
+22. **XP and achievements** for finishing goals and keeping a calendar, like the other areas.
+23. **Categories on goals and supplies**, and a shopping list built from "Restock soon".
+24. **Goal history graph** (progress over time) instead of an average-pace estimate.

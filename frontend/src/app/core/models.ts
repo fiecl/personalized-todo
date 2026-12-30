@@ -312,3 +312,113 @@ export interface Dashboard {
   level: LevelInfo;
   recentAchievements: AchievementView[];
 }
+
+// ---- goals --------------------------------------------------------------------
+
+export interface Goal {
+  id: number;
+  title: string;
+  emoji: string | null;
+  unit: string | null;
+  startValue: number;
+  stepValue: number;
+  endValue: number;
+  currentValue: number;
+  percent: number;
+  remaining: number;
+  stepsLeft: number;
+  direction: 'UP' | 'DOWN';
+  completed: boolean;
+  createdAt: string;
+  completedAt: string | null;
+}
+
+export interface GoalRequest {
+  title: string;
+  emoji: string | null;
+  unit: string | null;
+  startValue: number;
+  stepValue: number;
+  endValue: number;
+  currentValue: number | null;
+}
+
+// ---- consumables (supplies) -----------------------------------------------------
+
+export type ConsumableStatus = 'NEW' | 'IN_USE' | 'DUE_SOON' | 'OVERDUE' | 'READY' | 'OUT';
+
+export interface ConsumableCycle {
+  id: number;
+  boughtOn: string | null;
+  startedOn: string | null;
+  endedOn: string | null;
+  state: 'SPARE' | 'IN_USE' | 'FINISHED';
+  days: number | null;
+}
+
+export interface Consumable {
+  id: number;
+  name: string;
+  emoji: string | null;
+  note: string | null;
+  expectedDays: number | null;
+  leadDays: number;
+  status: ConsumableStatus;
+  needsBuy: boolean;
+  spares: number;
+  avgDays: number | null;
+  estimateDays: number | null;
+  finishedCount: number;
+  daysInUse: number | null;
+  daysLeft: number | null;
+  expectedEnd: string | null;
+  buyBy: string | null;
+  progressPercent: number | null;
+  current: ConsumableCycle | null;
+  cycles: ConsumableCycle[];
+}
+
+export interface ConsumableRequest {
+  name: string;
+  emoji: string | null;
+  note: string | null;
+  expectedDays: number | null;
+  leadDays: number | null;
+}
+
+export interface CycleRequest {
+  boughtOn: string | null;
+  startedOn: string | null;
+  endedOn: string | null;
+}
+
+// ---- calendar -------------------------------------------------------------------
+
+export type Recurrence = 'NONE' | 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+
+export interface EventOccurrence {
+  eventId: number;
+  title: string;
+  description: string | null;
+  location: string | null;
+  allDay: boolean;
+  start: string;
+  end: string;
+  color: string;
+  recurrence: Recurrence;
+  recurrenceUntil: string | null;
+  masterStart: string;
+  masterEnd: string;
+}
+
+export interface EventRequest {
+  title: string;
+  description: string | null;
+  location: string | null;
+  allDay: boolean;
+  start: string;
+  end: string;
+  color: string;
+  recurrence: Recurrence;
+  recurrenceUntil: string | null;
+}

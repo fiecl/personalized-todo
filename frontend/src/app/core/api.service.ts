@@ -7,6 +7,13 @@ import {
   Category,
   Checklist,
   ChecklistRequest,
+  Consumable,
+  ConsumableRequest,
+  CycleRequest,
+  EventOccurrence,
+  EventRequest,
+  Goal,
+  GoalRequest,
   CategoryRequest,
   Daily,
   DailyRequest,
@@ -207,6 +214,77 @@ export class ApiService {
 
   deleteWorkout(id: number): Observable<void> {
     return this.http.delete<void>(`/api/health/workouts/${id}`);
+  }
+
+  // ---- goals ---------------------------------------------------------------
+  goals(): Observable<Goal[]> {
+    return this.http.get<Goal[]>('/api/goals');
+  }
+
+  createGoal(body: GoalRequest): Observable<Goal> {
+    return this.http.post<Goal>('/api/goals', body);
+  }
+
+  updateGoal(id: number, body: GoalRequest): Observable<Goal> {
+    return this.http.put<Goal>(`/api/goals/${id}`, body);
+  }
+
+  deleteGoal(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/goals/${id}`);
+  }
+
+  advanceGoal(id: number, steps: number): Observable<Goal> {
+    return this.http.post<Goal>(`/api/goals/${id}/advance?steps=${steps}`, {});
+  }
+
+  setGoalValue(id: number, value: number): Observable<Goal> {
+    return this.http.post<Goal>(`/api/goals/${id}/value`, { value });
+  }
+
+  // ---- consumables ---------------------------------------------------------
+  consumables(): Observable<Consumable[]> {
+    return this.http.get<Consumable[]>('/api/consumables');
+  }
+
+  createConsumable(body: ConsumableRequest): Observable<Consumable> {
+    return this.http.post<Consumable>('/api/consumables', body);
+  }
+
+  updateConsumable(id: number, body: ConsumableRequest): Observable<Consumable> {
+    return this.http.put<Consumable>(`/api/consumables/${id}`, body);
+  }
+
+  deleteConsumable(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/consumables/${id}`);
+  }
+
+  consumableAction(id: number, action: 'bought' | 'start' | 'finish', date: string | null): Observable<Consumable> {
+    return this.http.post<Consumable>(`/api/consumables/${id}/${action}`, { date });
+  }
+
+  updateCycle(id: number, cycleId: number, body: CycleRequest): Observable<Consumable> {
+    return this.http.put<Consumable>(`/api/consumables/${id}/cycles/${cycleId}`, body);
+  }
+
+  deleteCycle(id: number, cycleId: number): Observable<Consumable> {
+    return this.http.delete<Consumable>(`/api/consumables/${id}/cycles/${cycleId}`);
+  }
+
+  // ---- calendar ------------------------------------------------------------
+  events(from: string, to: string): Observable<EventOccurrence[]> {
+    return this.http.get<EventOccurrence[]>('/api/events', { params: new HttpParams().set('from', from).set('to', to) });
+  }
+
+  createEvent(body: EventRequest): Observable<EventOccurrence> {
+    return this.http.post<EventOccurrence>('/api/events', body);
+  }
+
+  updateEvent(id: number, body: EventRequest): Observable<EventOccurrence> {
+    return this.http.put<EventOccurrence>(`/api/events/${id}`, body);
+  }
+
+  deleteEvent(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/events/${id}`);
   }
 
   // ---- achievements --------------------------------------------------------

@@ -34,6 +34,9 @@ More docs: **[FEATURES.md](FEATURES.md)** (everything the app does, plus a roadm
 | **Accounts** | Register and sign in with email + password. Every account has its own todos, dailies, habits, health data, categories and achievements. |
 | **Todos** | Priorities, due dates (with overdue highlighting), your own colour-coded categories, checklists/subtasks, status (open / in progress / done), search, filters and sorting. |
 | **Checklists** | Cards of your own items (packing list, groceries, a project), grouped by category, with progress bars, paste-a-list entry, "uncheck all" for reusable lists and "clear done". |
+| **Goals** | Progress bars from a start to an end value in steps you choose (a 40-chapter book, 80 kg down to 70 kg), with percent, what is remaining, steps left, a pace estimate and confetti on completion. |
+| **Supplies** | Soap, shampoo, groceries: log when you bought, started and finished each one. It learns how long they last and tells you when to restock. |
+| **Calendar** | Month, week and day views, all-day and timed events, colours, repeating events, and your todo due dates alongside. |
 | **Dailies** | Tasks you want done every day. They reset at midnight, track streaks, and you can go back and backfill a day you forgot. Pause one without losing its history. |
 | **Habits** | Measurable daily targets (e.g. 8 glasses, 20 pages). +1 / -1 logging, current and best streaks, 30-day completion rate, last-7-days dots and a 12-week heat-map. |
 | **Health** | Manually enter steps, water, sleep, weight, mood and notes per day; log meals (calories + protein/carbs/fat) and workouts; see ring progress against your goals and 7/14/30/90-day trend charts. |
@@ -62,7 +65,7 @@ frontend/  Angular 20 (standalone components + signals), no UI framework, no cha
 
 ### Backend packages (`com.personalizedtodo`)
 
-`auth` (accounts, JWT, security), `category`, `checklist`, `todo`, `daily`, `habit`, `health`, `achievement`, `profile`, `dashboard`, each with entity, repository,
+`auth` (accounts, JWT, security), `category`, `checklist`, `goal`, `consumable`, `calendar`, `todo`, `daily`, `habit`, `health`, `achievement`, `profile`, `dashboard`, each with entity, repository,
 service and REST controller. `common` holds the streak calculator and error handling.
 
 ### API cheat-sheet
@@ -72,6 +75,9 @@ service and REST controller. `common` holds the streak calculator and error hand
 | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` | accounts (the first two are public, everything else needs a bearer token) |
 | `GET/POST /api/categories`, `PUT/DELETE /api/categories/{id}` | your todo categories |
 | `GET/POST /api/checklists`, `PUT/DELETE /api/checklists/{id}`, `POST /api/checklists/{id}/items`, `.../items/{itemId}/toggle`, `.../clear-completed`, `.../uncheck-all` | checklists and their items |
+| `GET/POST /api/goals`, `PUT/DELETE /api/goals/{id}`, `POST /api/goals/{id}/advance?steps=`, `POST /api/goals/{id}/value` | goals and their progress |
+| `GET/POST /api/consumables`, `PUT/DELETE /api/consumables/{id}`, `POST .../bought`, `.../start`, `.../finish`, `PUT/DELETE .../cycles/{cycleId}` | supplies and their buy / use / finish history |
+| `GET /api/events?from=&to=`, `POST /api/events`, `PUT/DELETE /api/events/{id}` | calendar events (repeats expanded for the range) |
 | `GET /api/dashboard` | everything for the Today screen |
 | `GET/POST /api/todos`, `PUT/DELETE /api/todos/{id}`, `POST /api/todos/{id}/toggle` | todos |
 | `GET/POST /api/dailies`, `POST /api/dailies/{id}/toggle?date=` | dailies |

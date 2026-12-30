@@ -43,6 +43,24 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/checklists/checklists.page').then((m) => m.ChecklistsPage),
   },
   {
+    path: 'goals',
+    title: `Goals · ${TITLE}`,
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/goals/goals.page').then((m) => m.GoalsPage),
+  },
+  {
+    path: 'supplies',
+    title: `Supplies · ${TITLE}`,
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/supplies/supplies.page').then((m) => m.SuppliesPage),
+  },
+  {
+    path: 'calendar',
+    title: `Calendar · ${TITLE}`,
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/calendar/calendar.page').then((m) => m.CalendarPage),
+  },
+  {
     path: 'dailies',
     title: `Dailies · ${TITLE}`,
     canActivate: [authGuard],

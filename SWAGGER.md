@@ -77,6 +77,25 @@ Quick check: **Auth → `GET /api/auth/me` → Try it out → Execute** should r
 2. `POST /api/checklists/3/items` with `{ "label": "Passport" }`; repeat for each item. Every call returns the whole checklist.
 3. `POST /api/checklists/3/items/{itemId}/toggle` ticks or unticks. `POST /api/checklists/3/uncheck-all` resets it; `POST /api/checklists/3/clear-completed` removes the ticked items.
 
+**Track a goal**
+
+1. `POST /api/goals` with `{ "title": "Atomic Habits", "emoji": "📖", "unit": "chapters", "startValue": 0, "stepValue": 1, "endValue": 40, "currentValue": null }`.
+2. `POST /api/goals/{id}/advance?steps=1` moves one step forward (`steps=-1` goes back). `POST /api/goals/{id}/value` with `{ "value": 17 }` jumps to an exact value.
+3. The response includes `percent`, `remaining`, `stepsLeft` and `completed`.
+
+**Track a supply**
+
+1. `POST /api/consumables` with `{ "name": "Shampoo", "emoji": "🧴", "note": null, "expectedDays": 30, "leadDays": 3 }`.
+2. `POST /api/consumables/{id}/bought`, then `.../start`, later `.../finish`. Each takes an optional body `{ "date": "2026-12-27" }` (default today). Starting while one is in use, or finishing with none in use, returns **409**.
+3. The response gives `status`, `expectedEnd`, `daysLeft`, `buyBy`, `needsBuy` and the full history in `cycles`.
+
+**Add a calendar event**
+
+* `POST /api/events` with
+  `{ "title": "Dentist", "description": null, "location": "Clinic", "allDay": false, "start": "2026-12-31T14:00:00", "end": "2026-12-31T15:00:00", "color": "#6366f1", "recurrence": "NONE", "recurrenceUntil": null }`
+* For a repeating event set `recurrence` to `DAILY`, `WEEKLY`, `MONTHLY` or `YEARLY` (and optionally `recurrenceUntil`).
+* `GET /api/events?from=2026-12-01&to=2026-12-31` returns one entry per occurrence in that range (at most 400 days at a time). Editing or deleting an event affects the whole series.
+
 **Track a daily and a habit**
 
 * `POST /api/dailies` with `{ "title": "Stretch", "description": null, "emoji": "🧘", "active": true }`, then `POST /api/dailies/{id}/toggle` (optional `date=2026-12-27`).
@@ -95,6 +114,8 @@ Quick check: **Auth → `GET /api/auth/me` → Try it out → Execute** should r
 | Field | Format |
 | --- | --- |
 | Dates | `YYYY-MM-DD` (for example `2026-12-27`) |
+| Event `start` / `end` | `YYYY-MM-DDTHH:mm:ss`, local time (for example `2026-12-31T14:00:00`) |
+| Event `recurrence` | `NONE`, `DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY` |
 | Todo `priority` | `LOW`, `MEDIUM`, `HIGH`, `URGENT` |
 | Todo `status` | `OPEN`, `IN_PROGRESS`, `DONE` |
 | Meal `mealType` | `BREAKFAST`, `LUNCH`, `DINNER`, `SNACK` |
